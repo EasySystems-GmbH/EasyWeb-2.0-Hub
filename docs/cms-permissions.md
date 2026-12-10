@@ -7,7 +7,7 @@ EasyWeb 2.0 restricts CMS features with fine-grained permissions assigned per us
 | Preset | Behavior |
 |--------|----------|
 | **Administrator** | Full access to every CMS area (users, settings, content). Permission toggles are fixed and always on. |
-| **Editor** | Full content access (pages, navigation, images, documents, data sets, news, forms). Administration areas (users, settings) are off. Permission toggles are fixed. |
+| **Editor** | Full content access (pages, navigation, images, documents, data sets, news, forms) and the visitor numbers. Administration areas (users, settings) are off. Permission toggles are fixed. |
 | **Custom** | No built-in role preset. Enable only the permission toggles this user needs. |
 
 Role presets are selected from a dropdown in **Users** (`/admin/users`). The toggles always show the **effective** permissions the user actually has.
@@ -30,6 +30,7 @@ Role presets are selected from a dropdown in **Users** (`/admin/users`). The tog
 | `cms.news.edit` | Create and edit news and events |
 | `cms.forms.view` | View forms and submissions |
 | `cms.forms.edit` | Create and edit forms |
+| `cms.analytics.view` | Visitors: visitor numbers from Google Analytics 4 ([CMS admin → Visitors](cms-admin.md#visitors)) |
 | `cms.users.manage` | User manager (assign roles and permissions) |
 | `cms.settings.manage` | Settings (including WebDAV / remote editing) |
 

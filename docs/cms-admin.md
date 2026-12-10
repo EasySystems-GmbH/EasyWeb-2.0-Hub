@@ -16,6 +16,7 @@ Local Docker: open `http://localhost:8080/admin` (public site also on **8080**; 
 | **Documents** | `/admin/documents` | PDFs and other document files (`/files/...`) |
 | **News** | `/admin/news` | News feeds and posts |
 | **Forms** | `/admin/forms` | Form definitions and submissions |
+| **Visitors** | `/admin/analytics` | Visitor numbers from Google Analytics 4 (last 28 / 90 days), no Google login needed |
 | **Navigation** | `/admin/navigation` | Main menu links (`navigations.main.links` in themes) |
 | **Theme** | `/admin/theme` | Layout, header/footer, custom CSS/JS, live preview |
 | **Users** | `/admin/users` | Accounts, role presets, and per-feature permissions |
@@ -137,6 +138,23 @@ Manage non-image files (PDF, Office, archives) separately from the image gallery
 | **Redirects** | URL redirects |
 | **Backup** | Full site export/import (and legacy theme import where available) |
 | **WebDAV** | Remote-editing username/password; live-cache clear |
+
+## Visitors
+
+**Visitors** shows the site's traffic from Google Analytics 4: sessions, users and page views, sessions per day, the most visited pages and where visitors come from, for the last 28 or 90 days (ending yesterday). When GA4 withholds rows on a small site (data thresholds), the view says so.
+
+Two things have to be set up once. Until both are, the view lists what is missing instead of numbers.
+
+1. **GA4 property ID**, per site: **Settings → Meta → GA4 property ID (for Visitors)**. It is the number under *Admin → Property details* in Google Analytics, not the `G-…` measurement ID from the tag. It is stored in `settings/site-theme.json` (`meta.googleAnalyticsPropertyId`) and syncs with `easyweb pull-settings` / `push-settings`.
+2. **Server access**, per stack: a Google Cloud service account with the **Viewer** role on the GA4 property (and the *Google Analytics Data API* enabled in its project). The key goes into the stack's environment, never into the CMS:
+
+| Variable | Value |
+|----------|-------|
+| `GoogleAnalytics__CredentialsJson` | Service-account key JSON, raw or base64 |
+| `GoogleAnalytics__CredentialsFile` | Alternative: path to the key file. Ignored when `CredentialsJson` is set |
+| `GoogleAnalytics__CacheMinutes` | Optional. Minutes a result is reused, default `10` |
+
+Requires the **Visitors → View visitor numbers** permission (`cms.analytics.view`); Administrators and Editors have it by default. Scripts read the same data from `GET /api/cms/analytics?days=28` (or `90`) with an API token.
 
 ## Sync with git / CLI
 
